@@ -1,13 +1,1042 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TipTap Editor Styles */
+.ProseMirror {
+  outline: none;
+  /* Ensure editor can receive focus and clicks */
+  pointer-events: auto;
+  cursor: text;
+  /* Ensure headings are visible */
+  position: relative;
+  /* Text wrapping - MS Word-like behavior */
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: pre-wrap !important;
+  /* Prevent horizontal scrolling */
+  overflow-x: hidden !important;
+  /* Allow vertical scrolling only when needed */
+  overflow-y: auto !important;
+  max-width: 100% !important;
+  /* Thin scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #f9fafb;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.ProseMirror::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ProseMirror::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 4px;
+}
+
+.ProseMirror::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+.ProseMirror::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Text formatting styles */
+.ProseMirror strong,
+.ProseMirror b {
+  font-weight: 700 !important;
+}
+
+.ProseMirror em,
+.ProseMirror i {
+  font-style: italic !important;
+}
+
+.ProseMirror u {
+  text-decoration: underline !important;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Heading Styles - Block-level elements */
+.ProseMirror h1 {
+  font-size: 2em !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  margin-top: 0.67em !important;
+  margin-bottom: 0.67em !important;
+  color: #1f2937 !important;
+  display: block !important;
+  width: 100% !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.ProseMirror h2 {
+  font-size: 1.5em !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  margin-top: 0.83em !important;
+  margin-bottom: 0.83em !important;
+  color: #374151 !important;
+  display: block !important;
+  width: 100% !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.ProseMirror h3 {
+  font-size: 1.17em !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  margin-top: 1em !important;
+  margin-bottom: 1em !important;
+  color: #4b5563 !important;
+  display: block !important;
+  width: 100% !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.ProseMirror p {
+  font-size: 1em !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  margin-top: 0.5em !important;
+  margin-bottom: 0.5em !important;
+  color: #111827 !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  white-space: pre-wrap !important;
+}
+
+.ProseMirror blockquote {
+  border-left: 4px solid #3b82f6 !important;
+  padding-left: 1em !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-top: 1em !important;
+  margin-bottom: 1em !important;
+  font-style: italic !important;
+  color: #6b7280 !important;
+  background-color: #f9fafb !important;
+  padding-top: 0.5em !important;
+  padding-bottom: 0.5em !important;
+  padding-right: 1em !important;
+}
+
+/* TipTap Table Styles */
+.ProseMirror table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden;
+  margin: 16px 0;
+  border: 1px solid #d1d5db;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Selected table styling */
+.ProseMirror table.table-selected {
+  border: 2px solid #3b82f6;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  cursor: grab;
+}
+
+.ProseMirror table.table-selected:active {
+  cursor: grabbing;
+}
+
+/* Table drag handle */
+.ProseMirror table.table-selected th:first-child {
+  position: relative;
+}
+
+.ProseMirror table.table-selected th:first-child::before {
+  content: '⋮⋮';
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #3b82f6;
+  font-size: 12px;
+  cursor: grab;
+  user-select: none;
+}
+
+.ProseMirror table td,
+.ProseMirror table th {
+  min-width: 1em;
+  border: 1px solid #d1d5db;
+  padding: 8px;
+  vertical-align: top;
+  box-sizing: border-box;
+  position: relative;
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.ProseMirror table th {
+  font-weight: bold;
+  text-align: left;
+  background-color: #f9fafb;
+}
+
+.ProseMirror table .selectedCell:after {
+  z-index: 2;
+  position: absolute;
+  content: "";
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(200, 200, 255, 0.4);
+  pointer-events: none;
+}
+
+.ProseMirror table .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: -2px;
+  width: 4px;
+  background-color: #3b82f6;
+  pointer-events: auto;
+  z-index: 10;
+  cursor: col-resize;
+}
+
+.ProseMirror table .column-resize-handle:hover {
+  background-color: #2563eb;
+  width: 6px;
+}
+
+.ProseMirror table .column-resize-handle.is-resizing {
+  background-color: #1d4ed8;
+  width: 6px;
+}
+
+.ProseMirror .table-wrapper {
+  overflow-x: auto;
+  margin: 16px 0;
+}
+
+.ProseMirror .table-wrapper table {
+  margin: 0;
+}
+
+/* TipTap Link Styles */
+.ProseMirror a {
+  color: #2563eb;
+  text-decoration: underline;
+  cursor: pointer;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+.ProseMirror a:hover {
+  color: #1d4ed8;
+}
+
+/* Article Link Styles */
+.ProseMirror a.article-link {
+  color: #2563eb;              /* Blue like regular links */
+  text-decoration: underline;  /* Underlined like regular links */
+  cursor: pointer;             /* Keep pointer cursor */
+}
+
+.ProseMirror a.article-link:hover {
+  color: #1d4ed8;              /* Darker blue on hover */
+}
+/* TipTap List Styles - FIXED: Ensure bullets and numbers are visible */
+/* Override Tailwind prose classes that might reset list styles */
+.ProseMirror ul,
+.ProseMirror ol {
+  margin: 8px 0 !important;
+  padding-left: 24px !important;
+  list-style-position: outside !important;
+  list-style-image: none !important;
+}
+
+/* Default bullet list styles */
+.ProseMirror ul {
+  list-style-type: disc !important;
+}
+
+/* Default ordered list styles */
+.ProseMirror ol {
+  list-style-type: decimal !important;
+  counter-reset: list-counter;
+}
+
+.ProseMirror li {
+  margin: 4px 0 !important;
+  display: list-item !important;
+  /* Ensure list items display correctly */
+  list-style-type: inherit !important;
+  padding-left: 4px !important;
+  position: relative;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+
+/* Ensure nested lists work */
+.ProseMirror ul ul {
+  list-style-type: circle !important;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.ProseMirror ul ul ul {
+  list-style-type: square !important;
+}
+
+.ProseMirror ol ol {
+  list-style-type: lower-alpha !important;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.ProseMirror ol ol ol {
+  list-style-type: lower-roman !important;
+}
+
+/* Override any Tailwind prose reset */
+.prose .ProseMirror ul,
+.prose .ProseMirror ol {
+  padding-left: 24px !important;
+}
+
+/* TipTap Blockquote Styles */
+.ProseMirror blockquote {
+  border-left: 4px solid #ccc;
+  padding-left: 16px;
+  margin: 16px 0;
+  font-style: italic;
+  color: #666;
+}
+
+
+/* TipTap Image Styles with Wrapping Support */
+.ProseMirror .editor-image {
+  max-width: 100% !important;
+  height: auto;
+  cursor: pointer;
+  border: 2px solid #d1d5db;
+  border-radius: 4px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ProseMirror .editor-image:hover,
+.ProseMirror .editor-image.ProseMirror-selectednode {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Selected image state - applied via data attribute */
+.ProseMirror img[data-image-id].image-selected {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ==========================================
+   TIPTAP IMAGE TEXT WRAPPING
+   ========================================== */
+
+/* Inline Mode - Image flows with text like a character */
+.ProseMirror img[data-wrap-mode="inline"] {
+  display: inline-block !important;
+  vertical-align: middle !important;
+  margin: 4px !important;
+  max-width: 100% !important;
+}
+
+/* Square Mode - Rectangular text wrapping */
+.ProseMirror img[data-wrap-mode="square"] {
+  max-width: 50% !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.ProseMirror img[data-wrap-mode="square"][data-float-direction="left"] {
+  float: left !important;
+  margin: 10px 15px 10px 0 !important;
+  clear: left !important;
+}
+
+.ProseMirror img[data-wrap-mode="square"][data-float-direction="right"] {
+  float: right !important;
+  margin: 10px 0 10px 15px !important;
+  clear: right !important;
+}
+
+/* Tight Mode - Close text wrapping with shape-outside */
+.ProseMirror img[data-wrap-mode="tight"] {
+  max-width: 50% !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.ProseMirror img[data-wrap-mode="tight"][data-float-direction="left"] {
+  float: left !important;
+  margin: 5px 10px 5px 0 !important;
+  shape-outside: margin-box !important;
+  shape-margin: 5px !important;
+  clear: left !important;
+}
+
+.ProseMirror img[data-wrap-mode="tight"][data-float-direction="right"] {
+  float: right !important;
+  margin: 5px 0 5px 10px !important;
+  shape-outside: margin-box !important;
+  shape-margin: 5px !important;
+  clear: right !important;
+}
+
+/* Top & Bottom Mode - Text above and below only */
+.ProseMirror img[data-wrap-mode="topBottom"] {
+  display: block !important;
+  clear: both !important;
+  margin: 15px auto !important;
+  max-width: 100% !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Inline Mode */
+.ProseMirror img[data-wrap-mode="inline"] {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Behind and In Front modes - Not in TipTap flow */
+.ProseMirror img[data-wrap-mode="behind"],
+.ProseMirror img[data-wrap-mode="inFront"] {
+  display: none !important;
+}
+
+
+/* Ensure text wraps around floated images - CRITICAL: Do NOT use overflow:hidden */
+.ProseMirror p,
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror blockquote,
+.ProseMirror li {
+  /* overflow: visible is required for text to wrap around floated images */
+  overflow: visible !important;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Clear floats after paragraphs with floated images */
+.ProseMirror p:after,
+.ProseMirror h1:after,
+.ProseMirror h2:after,
+.ProseMirror h3:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Image Container Wrapping Styles (for absolute positioned images) */
+.image-container[data-wrap-mode="inline"] {
+  display: inline-block !important;
+  vertical-align: middle !important;
+  margin: 4px !important;
+  position: relative !important;
+}
+
+.image-container[data-wrap-mode="square"],
+.image-container[data-wrap-mode="tight"],
+.image-container[data-wrap-mode="through"] {
+  float: left !important;
+  margin: 0 10px 10px 0 !important;
+  position: relative !important;
+  clear: none !important;
+}
+
+.image-container[data-wrap-mode="square"][data-float="right"],
+.image-container[data-wrap-mode="tight"][data-float="right"],
+.image-container[data-wrap-mode="through"][data-float="right"] {
+  float: right !important;
+  margin: 0 0 10px 10px !important;
+}
+
+.image-container[data-wrap-mode="topBottom"] {
+  display: block !important;
+  clear: both !important;
+  margin: 10px auto !important;
+  position: relative !important;
+}
+
+.image-container[data-wrap-mode="behind"] {
+  position: absolute !important;
+  z-index: 0 !important;
+  opacity: 0.7 !important;
+}
+
+.image-container[data-wrap-mode="inFront"] {
+  position: absolute !important;
+  z-index: 100 !important;
+}
+
+/* Text Wrapping: Left (Legacy support) */
+.ProseMirror img[data-wrap="left"] {
+  float: left !important;
+  margin-right: 16px !important;
+  margin-bottom: 8px !important;
+  margin-top: 0 !important;
+  clear: left;
+}
+
+/* Text Wrapping: Right (Legacy support) */
+.ProseMirror img[data-wrap="right"] {
+  float: right !important;
+  margin-left: 16px !important;
+  margin-bottom: 8px !important;
+  margin-top: 0 !important;
+  clear: right;
+}
+
+/* Text Wrapping: None (Block) (Legacy support) */
+.ProseMirror img[data-wrap="none"] {
+  float: none !important;
+  display: block !important;
+  margin: 16px auto !important;
+  clear: both;
+}
+
+/* Image Container with Caption and Source */
+.ProseMirror .image-wrapper {
+  margin: 16px 0;
+  clear: both;
+}
+
+.ProseMirror .image-wrapper img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ProseMirror .image-caption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: #4b5563;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.ProseMirror .image-source {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #6b7280;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Ensure text doesn't overlap images */
+.ProseMirror p {
+  overflow-wrap: break-word;
+}
+
+.ProseMirror img[data-wrap="left"]+*,
+.ProseMirror img[data-wrap="right"]+* {
+  overflow: hidden;
+}
+
+/* CKEditor Styles */
+.ck-editor-container {
+  padding: 40px;
+}
+
+.ck-editor__editable {
+  min-height: 600px !important;
+  padding: 40px !important;
+  font-size: inherit !important;
+  line-height: 1.6 !important;
+}
+
+.ck-editor__editable:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Hide CKEditor default toolbar */
+.ck-toolbar {
+  display: none !important;
+}
+
+/* CKEditor Table Styles */
+.ck-editor__editable table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+  border: 1px solid #d1d5db;
+}
+
+.ck-editor__editable table td,
+.ck-editor__editable table th {
+  border: 1px solid #d1d5db;
+  padding: 8px;
+  min-width: 50px;
+}
+
+.ck-editor__editable table th {
+  background-color: #f9fafb;
+  font-weight: bold;
+}
+
+/* Text Box Editor Styles */
+.textbox-editor {
+  outline: none;
+  min-height: 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.textbox-editor .ProseMirror {
+  outline: none;
+  min-height: 100%;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  cursor: text;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.textbox-content-wrapper {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #f7fafc;
+}
+
+.textbox-content-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.textbox-content-wrapper::-webkit-scrollbar-track {
+  background: #f7fafc;
+}
+
+.textbox-content-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 3px;
+}
+
+.textbox-content-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Text formatting in text boxes */
+.textbox-editor strong,
+.textbox-editor b {
+  font-weight: 700 !important;
+}
+
+.textbox-editor em,
+.textbox-editor i {
+  font-style: italic !important;
+}
+
+.textbox-editor u {
+  text-decoration: underline !important;
+}
+
+/* Lists in text boxes */
+.textbox-editor ul,
+.textbox-editor ol {
+  margin: 8px 0 !important;
+  padding-left: 24px !important;
+  list-style-position: outside !important;
+}
+
+.textbox-editor ul {
+  list-style-type: disc !important;
+}
+
+.textbox-editor ol {
+  list-style-type: decimal !important;
+}
+
+.textbox-editor li {
+  margin: 4px 0 !important;
+  display: list-item !important;
+  list-style-type: inherit !important;
+}
+
+/* Links in text boxes */
+.textbox-editor a {
+  color: #2563eb;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.textbox-editor a:hover {
+  color: #1d4ed8;
+}
+
+/* Paragraphs in text boxes */
+.textbox-editor p {
+  margin: 4px 0 !important;
+}
+
+/* Modern Textarea Styling */
+textarea {
+  /* Size & Layout */
+  min-height: 170px;
+  max-height: 375px;
+  width: 100%;
+  resize: vertical;
+
+  /* Padding & Readability */
+  padding: 14px;
+  line-height: 1.55;
+
+  /* Border & Background */
+  border: 1px solid #e5e7eb;
+  background-color: #fafafa;
+  border-radius: 7px;
+  box-shadow: none;
+
+  /* Typography */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-size: 14.5px;
+  color: #374151;
+
+  /* Remove default browser styling */
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+
+  /* Smooth transitions */
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+  /* Overflow - hidden by default, auto when content exceeds max */
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+/* Auto-grow textarea - grows up to max height, then shows scrollbar */
+textarea.auto-grow {
+  resize: none;
+  overflow-y: hidden;
+}
+
+/* Placeholder styling */
+textarea::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
+/* Focus state */
+textarea:focus {
+  border-color: #3b82f6;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Scrollbar styling - only show when content exceeds max height */
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e0 #f9fafb;
+}
+
+textarea::-webkit-scrollbar {
+  width: 8px;
+}
+
+textarea::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 4px;
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+  border-radius: 4px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+  background: #a0aec0;
+}
+
+/* Disabled state */
+textarea:disabled {
+  background-color: #f3f4f6;
+  color: #6b7280;
+  cursor: not-allowed;
+  border-color: #d1d5db;
+}
+
+/* ==========================================
+   GHOST PLACEHOLDER SYSTEM
+   ========================================== */
+
+/* Base ghost element - invisible but takes up space for text wrapping */
+.image-ghost {
+  visibility: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* Square wrap mode - ghost floats left/right */
+.image-ghost[data-wrap-mode="square"][data-float="left"] {
+  float: left;
+  shape-outside: content-box;
+  clear: left;
+}
+
+.image-ghost[data-wrap-mode="square"][data-float="right"] {
+  float: right;
+  shape-outside: content-box;
+  clear: right;
+}
+
+/* Tight wrap mode - ghost wraps closely around image shape */
+.image-ghost[data-wrap-mode="tight"][data-float="left"] {
+  float: left;
+  shape-outside: margin-box;
+  shape-margin: 5px;
+  clear: left;
+}
+
+.image-ghost[data-wrap-mode="tight"][data-float="right"] {
+  float: right;
+  shape-outside: margin-box;
+  shape-margin: 5px;
+  clear: right;
+}
+
+/* Top/Bottom mode - ghost is block element */
+.image-ghost[data-wrap-mode="topBottom"] {
+  display: block;
+  clear: both;
+}
+
+/* Inline mode - ghost is inline-block */
+.image-ghost[data-wrap-mode="inline"] {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ==========================================
+   IMAGE LAYOUT TOOLBAR
+   ========================================== */
+
+.image-layout-toolbar {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+}
+
+.toolbar-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.toolbar-trigger:hover {
+  background: #f9fafb;
+  border-color: #3b82f6;
+}
+
+.layout-panel {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  min-width: 320px;
+  z-index: 1001;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.panel-header h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.panel-header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: #6b7280;
+}
+
+.panel-header button:hover {
+  color: #111827;
+}
+
+.wrap-modes-section {
+  margin-bottom: 16px;
+}
+
+.wrap-modes-section h5 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.modes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.mode-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  background: white;
+  border: 2px solid #e5e7eb;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.mode-button:hover {
+  border-color: #3b82f6;
+  background: #f0f9ff;
+}
+
+.mode-button.active {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.margins-section {
+  margin-bottom: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.margins-section h5 {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.margin-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.margin-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.margin-control label {
+  min-width: 50px;
+  font-size: 13px;
+  color: #6b7280;
+  text-transform: capitalize;
+}
+
+.margin-control input[type="range"] {
+  flex: 1;
+  height: 4px;
+  background: #e5e7eb;
+  border-radius: 2px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.margin-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #3b82f6;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.margin-control input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: #3b82f6;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+
+.margin-control span {
+  min-width: 40px;
+  font-size: 13px;
+  color: #111827;
+  font-weight: 500;
+}
+
+.delete-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  background: #fee2e2;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.delete-button:hover {
+  background: #fecaca;
+  border-color: #fca5a5;
 }

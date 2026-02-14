@@ -1,0 +1,141 @@
+/* ==========================================
+   IMAGE TEXT WRAPPING STYLES
+   ========================================== */
+
+/* Base image styles */
+.ProseMirror img.editor-image {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+/* ==========================================
+   INLINE MODE (No Wrapping)
+   ========================================== */
+
+.ProseMirror img.image-wrap-inline {
+    display: inline-block;
+    vertical-align: baseline;
+    margin: 0 4px;
+}
+
+/* ==========================================
+   SQUARE WRAPPING MODES
+   ========================================== */
+
+.ProseMirror img.image-wrap-square-left {
+    float: left;
+    margin: 0 16px 16px 0;
+    clear: left;
+    display: block;
+}
+
+.ProseMirror img.image-wrap-square-right {
+    float: right;
+    margin: 0 0 16px 16px;
+    clear: right;
+    display: block;
+}
+
+/* ==========================================
+   TIGHT WRAPPING MODES (with shape-outside)
+   ========================================== */
+
+.ProseMirror img.image-wrap-tight-left {
+    float: left;
+    margin: 0 16px 16px 0;
+    -webkit-shape-outside: content-box;
+    shape-outside: content-box;
+    clear: left;
+    display: block;
+}
+
+.ProseMirror img.image-wrap-tight-right {
+    float: right;
+    margin: 0 0 16px 16px;
+    -webkit-shape-outside: content-box;
+    shape-outside: content-box;
+    clear: right;
+    display: block;
+}
+
+/* ==========================================
+   TOP AND BOTTOM MODE
+   ========================================== */
+
+.ProseMirror img.image-wrap-topBottom {
+    display: block;
+    margin: 16px auto;
+    clear: both;
+}
+
+/* ==========================================
+   BEHIND TEXT MODE
+   ========================================== */
+
+.ProseMirror img.image-wrap-behind {
+    position: relative;
+    z-index: 0;
+    opacity: 0.7;
+    display: block;
+    margin: 16px auto;
+}
+
+.ProseMirror img.image-wrap-behind[data-position-mode="absolute"] {
+    position: absolute;
+}
+
+/* ==========================================
+   IN FRONT MODE
+   ========================================== */
+
+.ProseMirror img.image-wrap-inFront {
+    position: relative;
+    z-index: 10;
+    display: block;
+    margin: 16px auto;
+}
+
+.ProseMirror img.image-wrap-inFront[data-position-mode="absolute"] {
+    position: absolute;
+}
+
+/* ==========================================
+   SELECTED STATE
+   ========================================== */
+
+.ProseMirror img.ProseMirror-selectednode {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   FLOAT CLEARING
+   ========================================== */
+
+.ProseMirror {
+    display: flow-root;
+    /* Modern clearfix */
+}
+
+.ProseMirror p,
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3,
+.ProseMirror blockquote,
+.ProseMirror li {
+    overflow: visible;
+    /* Allow text to wrap around floats */
+}
+
+/* Clear floats after paragraphs */
+.ProseMirror p::after,
+.ProseMirror h1::after,
+.ProseMirror h2::after,
+.ProseMirror h3::after {
+    content: "";
+    display: table;
+    clear: both;
+}
